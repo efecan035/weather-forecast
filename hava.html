@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hava Durumu Uygulaması</title>
+    <link rel="stylesheet" href="hava.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <main class="weather-card">
+        
+        <div class="city-selector">
+            <label for="city-select">Bir il seçin:</label>
+            <select id="city-select">
+                <option value="">-- Lütfen bir il seçin --</option>
+                <option value="Adana">Adana</option>
+                <option value="Adıyaman">Adıyaman</option>
+                <option value="Afyonkarahisar">Afyonkarahisar</option>
+                <option value="Ağrı">Ağrı</option>
+                <option value="Amasya">Amasya</option>
+                <option value="Ankara">Ankara</option>
+                <option value="Antalya">Antalya</option>
+                <option value="Artvin">Artvin</option>
+                <option value="Aydın">Aydın</option>
+                <option value="Balıkesir">Balıkesir</option>
+                <option value="Bilecik">Bilecik</option>
+                <option value="Bingöl">Bingöl</option>
+                <option value="Bitlis">Bitlis</option>
+                <option value="Bolu">Bolu</option>
+                <option value="Burdur">Burdur</option>
+                <option value="Bursa">Bursa</option>
+                <option value="Çanakkale">Çanakkale</option>
+                <option value="Çankırı">Çankırı</option>
+                <option value="Çorum">Çorum</option>
+                <option value="Denizli">Denizli</option>
+                <option value="Diyarbakır">Diyarbakır</option>
+                <option value="Edirne">Edirne</option>
+                <option value="Elazığ">Elazığ</option>
+                <option value="Erzincan">Erzincan</option>
+                <option value="Erzurum">Erzurum</option>
+                <option value="Eskişehir">Eskişehir</option>
+                <option value="Gaziantep">Gaziantep</option>
+                <option value="Giresun">Giresun</option>
+                <option value="Gümüşhane">Gümüşhane</option>
+                <option value="Hakkâri">Hakkâri</option>
+                <option value="Hatay">Hatay</option>
+                <option value="Isparta">Isparta</option>
+                <option value="Mersin">Mersin</option>
+                <option value="İstanbul">İstanbul</option>
+                <option value="İzmir">İzmir</option>
+                <option value="Kars">Kars</option>
+                <option value="Kastamonu">Kastamonu</option>
+                <option value="Kayseri">Kayseri</option>
+                <option value="Kırklareli">Kırklareli</option>
+                <option value="Kırşehir">Kırşehir</option>
+                <option value="Kocaeli">Kocaeli</option>
+                <option value="Konya">Konya</option>
+                <option value="Kütahya">Kütahya</option>
+                <option value="Malatya">Malatya</option>
+                <option value="Manisa">Manisa</option>
+                <option value="Kahramanmaraş">Kahramanmaraş</option>
+                <option value="Mardin">Mardin</option>
+                <option value="Muğla">Muğla</option>
+                <option value="Muş">Muş</option>
+                <option value="Nevşehir">Nevşehir</option>
+                <option value="Niğde">Niğde</option>
+                <option value="Ordu">Ordu</option>
+                <option value="Rize">Rize</option>
+                <option value="Sakarya">Sakarya</option>
+                <option value="Samsun">Samsun</option>
+                <option value="Siirt">Siirt</option>
+                <option value="Sinop">Sinop</option>
+                <option value="Sivas">Sivas</option>
+                <option value="Tekirdağ">Tekirdağ</option>
+                <option value="Tokat">Tokat</option>
+                <option value="Trabzon">Trabzon</option>
+                <option value="Tunceli">Tunceli</option>
+                <option value="Şanlıurfa">Şanlıurfa</option>
+                <option value="Uşak">Uşak</option>
+                <option value="Van">Van</option>
+                <option value="Yozgat">Yozgat</option>
+                <option value="Zonguldak">Zonguldak</option>
+                <option value="Aksaray">Aksaray</option>
+                <option value="Bayburt">Bayburt</option>
+                <option value="Karaman">Karaman</option>
+                <option value="Kırıkkale">Kırıkkale</option>
+                <option value="Batman">Batman</option>
+                <option value="Şırnak">Şırnak</option>
+                <option value="Bartın">Bartın</option>
+                <option value="Ardahan">Ardahan</option>
+                <option value="Iğdır">Iğdır</option>
+                <option value="Yalova">Yalova</option>
+                <option value="Karabük">Karabük</option>
+                <option value="Kilis">Kilis</option>
+                <option value="Osmaniye">Osmaniye</option>
+                <option value="Düzce">Düzce</option>
+            </select>
+        </div>
+
+        <article class="weather-info" hidden>
+            
+            <div class="current-weather">
+                <h1 class="city-name"></h1>
+                <figure class="weather-icon-container" aria-label="Hava durumu ikonu"></figure>
+                <p class="temperature"></p>
+                <p class="description"></p>
+                
+                <div class="min-max">
+                    Y: <span class="max-temp"></span> / D: <span class="min-temp"></span>
+                </div>
+                <div class="feels-like">
+                    <span>Hissedilen: </span><span class="value" id="feels-like"></span>
+                </div>
+                <div class="updated-time">
+                    <span>Son Güncelleme: </span><span class="value" id="updated-time"></span>
+                </div>
+            </div>
+
+            <div class="weather-details-grid">
+                <div class="detail-item">
+                    <span class="label">Nem</span>
+                    <span class="value" id="humidity"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Rüzgar</span>
+                    <span class="value" id="wind"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Basınç</span>
+                    <span class="value" id="pressure"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Görüş M.</span>
+                    <span class="value" id="visibility"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Gün Doğumu</span>
+                    <span class="value" id="sunrise"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Gün Batımı</span>
+                    <span class="value" id="sunset"></span>
+                </div>
+            </div>
+            
+            <div class="hourly-forecast">
+                <h2>Saatlik Tahmin</h2>
+                <div class="hourly-container" id="hourly-container">
+                    </div>
+            </div>
+            
+            <div class="daily-forecast">
+                <h2>Günlük Tahmin</h2>
+                <div class="daily-container" id="daily-container">
+                    </div>
+            </div>
+            
+            <div class="additional-info" hidden>
+                 <h2>Ek Bilgiler</h2>
+                 <p id="additional-info-text"></p>
+            </div>
+            <div class="map-container" hidden>
+                <h2>Hava Durumu Haritası</h2>
+                <div id="weather-map"></div>
+            </div>
+            <div class="alerts" hidden>
+                <h2>Hava Uyarıları</h2>
+                <ul id="weather-alerts"></ul>
+            </div>
+            <div class="aqi-info" hidden>
+                <h2>Hava Kalitesi</h2>
+                <p id="aqi-text"></p>
+            </div>
+            <div class="forecast-charts" hidden>
+                <h2>Sıcaklık Grafiği</h2>
+                <canvas id="temperature-chart"></canvas>
+            </div>
+            <div class="uv-index" hidden>
+                <h2>UV İndeksi</h2>
+                <p id="uv-text"></p>
+            </div>
+            <div class="precipitation" hidden>
+                <h2>Yağış Tahmini</h2>
+                <p id="precipitation-text"></p>
+            </div>
+            <div class="weather-history" hidden>
+                <h2>Geçmiş Hava Durumu</h2>
+                <p id="history-text"></p>
+            </div>
+            <div class="weather-news" hidden>
+                <h2>Hava Durumu Haberleri</h2>
+                <ul id="weather-news-list"></ul>
+            </div>
+            <div class="social-share" hidden>
+                <h2>Paylaş</h2>
+                <button id="share-btn">Hava Durumunu Paylaş</button>
+            </div>
+            <div class="footer-info" hidden>
+                <p id="footer-text"></p>
+            </div>
+            <div class="loading-spinner" hidden>
+                <div class="spinner"></div>
+                <p>Hava durumu bilgileri yükleniyor...</p>
+            </div>
+            <div class="search-history" hidden>
+                <h2>Arama Geçmişi</h2>
+                <ul id="search-history-list"></ul>
+            </div>
+            <div class="favorites" hidden>
+                <h2>Favori Yerler</h2>
+                <ul id="favorites-list"></ul>
+            </div>
+            <div class="weather-animation" hidden>
+                <canvas id="weather-animation-canvas"></canvas>
+            </div>
+            <div class="weather-summary" hidden>
+                <h2>Hava Durumu Özeti</h2>
+                <p id="summary-text"></p>
+            </div>
+            <div class="weather-tips" hidden>
+                <h2>Hava Durumu Tavsiyeleri</h2>
+                <p id="tips-text"></p>
+            </div>
+            <div class="weather-comparison" hidden>
+                <h2>Şehir Karşılaştırması</h2>
+                <div id="comparison-container"></div>
+            </div>
+            <div class="weather-source" hidden>
+                <p>Kaynak: OpenWeatherMap</p>
+            </div>
+            <div class="language-selector" hidden>
+                <label for="language-select">Dil:</label>
+                <select id="language-select">
+                    <option value="tr">Türkçe</option>
+                    <option value="en">English</option>
+                    <option value="de">Deutsch</option>
+                </select>
+            </div>
+            <div class="unit-toggle" hidden>
+                <label for="unit-toggle">Birim:</label>
+                <select id="unit-toggle">
+                    <option value="metric">Metrik (°C)</option>
+                    <option value="imperial">İngiliz (°F)</option>
+                </select>
+            </div>
+            <div class="print-button" hidden>
+                <button id="print-btn">Hava Durumunu Yazdır</button>
+            </div>
+            <div class="export-data" hidden>
+                <button id="export-btn">Verileri Dışa Aktar</button>
+            </div>
+            <div class="settings" hidden>
+                <h2>Ayarlar</h2>
+                <label for="auto-refresh">Otomatik Yenileme:</label>
+                <input type="checkbox" id="auto-refresh">
+                <label for="notifications">Bildirimler:</label>
+                <input type="checkbox" id="notifications">
+            </div>
+            <div class="refresh-button">
+                <button id="refresh-btn">Yenile</button>
+            </div>
+            <div class="location-selector" hidden>
+                <label for="location-select">Konum:</label>
+                <select id="location-select">
+                    <option value="istanbul">İstanbul</option>
+                    <option value="ankara">Ankara</option>
+                    <option value="izmir">İzmir</option>
+                    <option value="antalya">Antalya</option>
+                    <option value="bursa">Bursa</option>
+                </select>
+            </div>
+            <div class="weather-details" hidden>
+                <h2>Hava Durumu Detayları</h2>
+                <p id="details-text"></p>
+            </div>
+            <div class="sunrise-sunset" hidden>
+                <h2>Gün Doğumu & Gün Batımı</h2>
+                <p id="sunrise-text"></p>
+                <p id="sunset-text"></p>
+            </div>
+            <div class="moon-phase" hidden>
+                <h2>Ay Evresi</h2>
+                <p id="moon-phase-text"></p>
+            </div>
+            <div class="weather-alerts" hidden>
+                <h2>Hava Durumu Uyarıları</h2>
+                <ul id="alerts-list"></ul>
+            </div>
+            <div class="air-quality" hidden>
+                <h2>Hava Kalitesi</h2>
+                <p id="air-quality-text"></p>
+            </div>
+            <div class="weather-map" hidden>
+                <h2>Hava Durumu Haritası</h2>
+                <div id="map-container"></div>
+            </div>
+            <div class="weather-forecast" hidden>
+                <h2>5 Günlük Hava Durumu Tahmini</h2>
+                <div id="forecast-container"></div>
+            </div>
+            <div class="current-weather" hidden>
+                <h2>Güncel Hava Durumu</h2>
+                <p id="current-weather-text"></p>
+            </div>
+                <div class="weather-charts" hidden>
+                <h2>Hava Durumu Grafikleri</h2>
+                <canvas id="temperature-chart"></canvas>
+                <canvas id="precipitation-chart"></canvas>
+            </div>
+            <div class="weather-stats" hidden>
+                <h2>Hava Durumu İstatistikleri</h2>
+                <p id="stats-text"></p>
+            </div>
+                <div class="weather-info" hidden>
+                <h2>Hava Durumu Bilgileri</h2>
+                <p id="info-text"></p>
+            </div>
+            <div class="weather-footer" hidden>
+                <p>&copy; 2023 Hava Durumu Uygulaması</p>
+            </div>
+            <div class="weather-copyright" hidden>
+                <p>Tüm hakları saklıdır. &copy; 2023 Hava Durumu Uygulaması</p>
+            </div>
+            <div class="weather-social" hidden>
+                <h2>Sosyal Medya</h2>
+                <p>Twitter: @havadurumu</p>
+                <p>Facebook: /havadurumu</p>
+            </div>
+            <div class="weather-contact" hidden>
+                <h2>İletişim</h2>
+                
+            
+            
+
+        </article>
+
+        <div class="error-message" role="alert" hidden>
+            <p>Lütfen bir il seçin veya API anahtarınızı kontrol edin.</p>
+        </div>
+
+    </main>
+    
+    <script src="hava.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+/* --- Google Fonts (Ekstra ağırlıklar ve İkonlar) --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/*
+ * =========================================
+ * ANİMASYON KEYFRAMES
+ * =========================================
+*/
+
+/* Canlı Arka Plan Animasyonu */
+@keyframes animatedGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* Hava Durumu İkonu Süzülme Animasyonu */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+/* Sıcaklık Gradyan Animasyonu */
+@keyframes pulseGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*
+ * =========================================
+ * 1. TEMEL AYARLAR VE DEĞİŞKENLER
+ * =========================================
+*/
+
+:root {
+    /* Renk Paleti */
+    --color-primary: #4a90e2;
+    --color-primary-light: #81c7f5;
+    --color-primary-dark: #0056b3; 
+    --color-text-base: #333;
+    --color-text-light: #777;
+    --color-white: #ffffff;
+    --color-bg-card: rgba(255, 255, 255, 0.95);
+    --color-bg-item: #f8f9fa;
+    --color-border: #eee;
+    
+    /* Semantik Renkler */
+    --color-hot: #ff6f00;
+    --color-warm-gradient: linear-gradient(135deg, #ff8c00 0%, #ffc107 100%);
+    --color-cold: #1565c0;
+    --color-danger-bg: #ffebee;
+    --color-danger-text: #c62828;
+    --color-warning-bg: #fffbe6;
+    --color-warning-text: #8a6d3b;
+    --color-warning-border: #ffe58f;
+    --color-icon-wind: #4caf50;
+    
+    /* Tipografi */
+    --font-family-base: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    
+    /* Boşluklar */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 0.75rem;
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    
+    /* Sınır Yarıçapı (Border Radius) */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    
+    /* Gölgeler */
+    --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+    
+    /* Geçişler */
+    --transition-fast: all 0.2s ease;
+    --transition-medium: all 0.5s ease-out;
+}
+
+/* --- Genel Reset --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+/* --- GÜNCELLENDİ: Canlı Arka Plan --- */
+body {
+    font-family: var(--font-family-base);
+    background: linear-gradient(-45deg, #4a90e2, #81c7f5, #a3bded, #4a90e2);
+    background-size: 400% 400%;
+    animation: animatedGradient 15s ease infinite;
+    background-attachment: fixed;
+    display: flex; /* İçeriği (weather-card) ortalamak için */
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100dvh;
+    padding: var(--spacing-xl); /* YENİ: Büyük ekranlarda kenar boşluğu */
+    /* ESKİ 'padding: var(--spacing-xl);' satırı buraya taşındı */
+}
+
+/*
+ * =========================================
+ * 2. ANA YAPI VE MODÜLLER (GÜNCELLENDİ)
+ * =========================================
+*/
+
+/* YENİ: Ana Konteyner Genişletildi */
+.weather-card {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0; /* İçerideki modüller kendi padding'ine sahip */
+    width: 100%; /* Sayfanın %100'ünü kapla */
+    max-width: 1200px; /* Ama en fazla 1200px ol */
+    /* margin: 0 auto; <-- 'body' zaten flex ile ortaladığı için buna gerek yok */
+}
+
+.city-selector,
+.weather-info,
+.error-message {
+    background-color: var(--color-bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+.city-selector[hidden],
+.weather-info[hidden],
+.error-message[hidden] {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+/* YENİ: İl seçme menüsü çok genişlemesin */
+.city-selector {
+    max-width: 40rem; /* 640px */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*
+ * =========================================
+ * 3. BİLEŞENLER (COMPONENTS)
+ * =========================================
+*/
+
+/* --- Açılır Menü --- */
+.city-selector {
+    position: relative;
+    z-index: 10;
+}
+.city-selector label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-base);
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-sm);
+    display: block;
+}
+#city-select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    width: 100%;
+    padding: 0.875rem 2.5rem 0.875rem 1rem; 
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    border: 1px solid #ddd;
+    border-radius: var(--radius-md);
+    background-color: #fcfcfc;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+#city-select:hover { border-color: var(--color-primary); }
+#city-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.2);
+}
+.city-selector::after {
+    content: 'expand_more';
+    font-family: 'Material Icons';
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    position: absolute;
+    right: var(--spacing-xl); 
+    top: 3.875rem;
+    pointer-events: none;
+}
+
+/* --- Hata Mesajı --- */
+.error-message {
+    background-color: var(--color-danger-bg); 
+    color: var(--color-danger-text);
+    border: 1px solid var(--color-danger-border, #ef9a9a);
+    text-align: center;
+    font-weight: var(--font-weight-medium);
+    max-width: 40rem; /* Bu da çok genişlemesin */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Butonlar --- */
+.theme-toggle button,
+.refresh-button button {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+#theme-toggle-btn { background-color: var(--color-text-base); color: var(--color-white); }
+#theme-toggle-btn:hover { background-color: #555; }
+#refresh-btn { background-color: var(--color-primary); color: var(--color-white); }
+#refresh-btn:hover { background-color: var(--color-primary-dark); }
+
+
+/*
+ * =========================================
+ * 4. HAVA DURUMU KARTI İÇERİĞİ
+ * =========================================
+*/
+
+.weather-info {
+    text-align: center;
+    padding-bottom: var(--spacing-xl);
+}
+
+/* --- Kart içi modüllerin sıralı "geçişi" --- */
+.weather-info > * {
+    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+.weather-info[hidden] > * {
+    opacity: 0;
+    transform: translateY(20px);
+}
+/* Sıralı Gecikmeler */
+.weather-info:not([hidden]) .current-weather { transition-delay: 0.1s; }
+.weather-info:not([hidden]) .weather-details-grid { transition-delay: 0.2s; }
+.weather-info:not([hidden]) .hourly-forecast { transition-delay: 0.3s; }
+.weather-info:not([hidden]) .daily-forecast { transition-delay: 0.4s; }
+.weather-info:not([hidden]) .uv-index { transition-delay: 0.5s; }
+.weather-info:not([hidden]) .precipitation { transition-delay: 0.55s; }
+.weather-info:not([hidden]) .aqi-info { transition-delay: 0.6s; }
+.weather-info:not([hidden]) .alerts { transition-delay: 0.65s; }
+
+/* --- Bölüm Başlıkları (h2) --- */
+.weather-info h2 {
+    text-align: left;
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text-base);
+}
+
+/* --- Bölüm Ayırıcıları --- */
+.weather-details-grid, .hourly-forecast, .daily-forecast,
+.uv-index, .precipitation, .aqi-info, .alerts,
+.theme-toggle, .refresh-button {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-border);
+}
+
+/* --- Bölüm 1: Mevcut Hava Durumu --- */
+.current-weather .city-name {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    margin: 0 0 var(--spacing-xs) 0;
+}
+.current-weather .weather-icon-container img {
+    width: 8.125rem;
+    height: 8.125rem;
+    margin: -1rem 0;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 0.5s; 
+}
+.current-weather .temperature {
+    font-size: 5rem;
+    font-weight: var(--font-weight-black); 
+    margin: 0;
+    background: linear-gradient(135deg, #ff8c00, #ffc107, #ff6f00);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    animation: pulseGradient 3s ease-in-out infinite;
+}
+.current-weather .description {
+    font-size: 1.375rem;
+    color: #444;
+    margin: 0 0 var(--spacing-sm) 0;
+    text-transform: capitalize;
+    font-weight: var(--font-weight-medium);
+}
+.current-weather .min-max {
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-medium);
+}
+.current-weather .max-temp { color: var(--color-hot); font-weight: var(--font-weight-bold); }
+.current-weather .min-temp { color: var(--color-cold); font-weight: var(--font-weight-bold); }
+
+.current-weather .feels-like,
+.current-weather .updated-time {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-sm);
+}
+.current-weather .feels-like .value,
+.current-weather .updated-time .value { 
+    font-weight: var(--font-weight-bold); 
+    color: var(--color-text-base); 
+}
+
+/* --- Bölüm 2: Detay Grid'i --- */
+.weather-details-grid {
+    display: grid;
+    /* YENİ: Geniş ekranda 3'ten fazla sığdır */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+    gap: var(--spacing-md);
+}
+.weather-details-grid .detail-item {
+    background-color: var(--color-bg-item);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 1px solid #f0f0f0;
+}
+.weather-details-grid .detail-item .label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+}
+.weather-details-grid .detail-item .label::before {
+    font-family: 'Material Icons';
+    font-size: 1.125rem;
+}
+.detail-item:has(#humidity) .label::before  { content: 'water_drop'; color: #007bff; }
+.detail-item:has(#wind) .label::before      { content: 'air'; color: var(--color-icon-wind); }
+.detail-item:has(#pressure) .label::before  { content: 'compress'; color: #673ab7; }
+.detail-item:has(#visibility) .label::before { content: 'visibility'; color: #03a9f4; }
+.detail-item:has(#sunrise) .label::before   { content: 'wb_sunny'; color: #ff9800; }
+.detail-item:has(#sunset) .label::before    { content: 'brightness_3'; color: #3f51b5; }
+.weather-details-grid .detail-item .value {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-base);
+}
+
+/* --- Bölüm 3: Saatlik Tahmin (Liste Görünümü) --- */
+.hourly-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.hourly-item {
+    display: grid;
+    /* YENİ: Geniş ekranda sütunları daha iyi ayarla */
+    grid-template-columns: 5rem 4rem 5rem 1fr 1fr;
+    gap: var(--spacing-sm);
+    align-items: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: var(--spacing-md) var(--spacing-sm);
+    min-width: auto;
+    border-bottom: 1px solid var(--color-border);
+    transition: var(--transition-fast);
+}
+.hourly-item:last-child { border-bottom: none; }
+.hourly-item:hover {
+    transform: none; 
+    box-shadow: none; 
+    background-color: var(--color-bg-item);
+    border-radius: var(--radius-md);
+}
+.hourly-item .hour-time { 
+    font-size: 0.9rem; 
+    font-weight: var(--font-weight-bold); 
+    color: var(--color-text-base); 
+    text-align: left;
+}
+.hourly-item img { 
+    width: 2.5rem; /* 40px */
+    height: 2.5rem;
+    margin: 0;
+    justify-self: center;
+}
+.hourly-item .hour-temp { 
+    font-size: 1.1rem; /* 18px */
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 0;
+    text-align: left;
+}
+.hourly-item .hour-condition { display: none; } /* Gizli kalsın, çok kalabalık */
+.hourly-item .hour-precip,
+.hourly-item .hour-wind {
+    font-size: 0.875rem;
+    color: var(--color-text-light); 
+    font-weight: var(--font-weight-medium);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+.hourly-item .hour-precip .material-icons,
+.hourly-item .hour-wind .material-icons {
+    font-size: 1rem;
+}
+.hourly-item .hour-precip .material-icons { color: var(--color-primary); }
+.hourly-item .hour-wind .material-icons { color: var(--color-icon-wind); }
+
+/* --- Bölüm 4: Günlük Tahmin --- */
+.daily-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm); 
+}
+.daily-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-bg-item);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 1px solid #f0f0f0;
+    transition: var(--transition-fast);
+    border-left: 4px solid transparent; 
+}
+.daily-item:hover {
+    transform: scale(1.02); 
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    background-color: var(--color-white);
+    border-left-color: var(--color-primary);
+}
+.daily-item .day-name {
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    flex-basis: 6.25rem;
+    text-align: left;
+    color: var(--color-text-base);
+}
+.daily-item img { width: 3.125rem; height: 3.125rem; }
+.daily-item .day-temp {
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    flex-basis: 5rem;
+    text-align: right;
+}
+.daily-item .day-max { font-weight: var(--font-weight-bold); color: var(--color-hot); }
+.daily-item .day-min { color: var(--color-cold); margin-left: var(--spacing-sm); }
+
+/* --- Bölüm 5: Ek Bilgi Bölümleri (UV, AQI, Uyarılar) --- */
+.uv-index p,
+.precipitation p,
+.aqi-info p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    text-align: left;
+    margin: 0;
+}
+.uv-index p b,
+.aqi-info p b {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-base);
+    font-size: 1.1em;
+}
+
+/* Hava Uyarıları */
+.alerts ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+.alerts li {
+    background-color: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+    color: var(--color-warning-text);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+/* --- Bölüm 6: Gelecek Bölümler (Harita, Grafikler) --- */
+.map-container,
+.forecast-charts {
+    text-align: left;
+}
+#weather-map,
+#temperature-chart {
+    width: 100%;
+    min-height: 12.5rem; /* 200px */
+    background-color: var(--color-bg-item);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+/* --- Erişilebilirlik: Azaltılmış Hareket --- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
